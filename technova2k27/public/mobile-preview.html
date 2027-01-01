@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technova 2K27 — Mobile Phone Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(16, 107, 65, 0.25) 0%, rgba(5, 14, 9, 0.94) 55%, #030705 100%);
+      color: #ecfdf5;
+      font-family: 'Space Mono', monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.25rem 1rem 2rem;
+      gap: 1.25rem;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      background: rgba(6, 18, 12, 0.88);
+      border: 1px solid rgba(212, 201, 168, 0.35);
+      border-radius: 10px;
+      padding: 0.65rem 1rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(12px);
+      max-width: 960px;
+      width: 100%;
+    }
+
+    .brand {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #f0ead6;
+      margin-right: 0.5rem;
+    }
+
+    .brand span {
+      color: #34d399;
+    }
+
+    .group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 0.42rem 0.78rem;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 201, 168, 0.3);
+      background: rgba(10, 26, 18, 0.75);
+      color: #9ab3a5;
+      font-family: inherit;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover {
+      border-color: #34d399;
+      color: #ecfdf5;
+    }
+
+    .btn.active {
+      background: linear-gradient(135deg, #0d7a4a, #064427);
+      border-color: #6ee7b7;
+      color: #f5f0e0;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+    }
+
+    .hint {
+      font-size: 0.72rem;
+      color: #8ea99a;
+      text-align: center;
+    }
+
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .phone-scale-wrap {
+      transform-origin: top center;
+      transition: transform 0.25s ease;
+    }
+
+    .phone-bezel {
+      position: relative;
+      padding: 14px;
+      border-radius: 48px;
+      background: linear-gradient(145deg, #3c3a33 0%, #1a1d1b 22%, #0e1210 75%, #2b2923 100%);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.85),
+        0 0 40px rgba(16, 185, 129, 0.18),
+        inset 0 0 0 2px rgba(240, 234, 214, 0.28),
+        inset 0 0 12px rgba(0, 0, 0, 0.8);
+      transition: width 0.25s ease, height 0.25s ease;
+    }
+
+    .phone-screen {
+      position: relative;
+      border-radius: 36px;
+      overflow: hidden;
+      background: #050a07;
+      border: 1px solid rgba(0, 0, 0, 0.9);
+      width: 390px;
+      height: 844px;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.25s ease, height 0.25s ease;
+    }
+
+    .status-bar {
+      height: 44px;
+      flex-shrink: 0;
+      background: #040a07;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ecfdf5;
+      position: relative;
+      border-bottom: 1px solid rgba(212, 201, 168, 0.08);
+    }
+
+    .dynamic-island {
+      position: absolute;
+      top: 9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 102px;
+      height: 26px;
+      border-radius: 999px;
+      background: #010202;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 9px;
+    }
+
+    .status-icons {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #ecfdf5;
+    }
+
+    .camera-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #1d4ed8 0%, #091326 65%, #000 100%);
+      box-shadow: 0 0 4px rgba(59, 130, 246, 0.5);
+    }
+
+    iframe {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      border: none;
+      display: block;
+      background: #050a07;
+    }
+
+    .home-indicator {
+      position: absolute;
+      bottom: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(236, 253, 245, 0.45);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .dims {
+      font-size: 0.7rem;
+      color: #6ee7b7;
+      padding: 0.28rem 0.55rem;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 4px;
+      background: rgba(6, 59, 34, 0.35);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="toolbar">
+    <div class="brand">TECH<span>NOVA</span> // PHONE VIEW</div>
+
+    <div class="group" id="device-buttons">
+      <button class="btn" data-w="360" data-h="800">Android (360)</button>
+      <button class="btn active" data-w="390" data-h="844">iPhone 14 (390)</button>
+      <button class="btn" data-w="430" data-h="932">Pro Max (430)</button>
+    </div>
+
+    <span class="dims" id="dims-label">390 × 844</span>
+
+    <div class="group">
+      <button class="btn" id="jump-events" title="Scroll phone directly to Doom Sigil Events">◈ Sigil</button>
+      <button class="btn" id="reload-btn">↻ Reload</button>
+      <a class="btn" href="/" target="_blank" rel="noopener">↗ Desktop</a>
+    </div>
+  </div>
+
+  <p class="hint">Interactive live preview — scroll, tap the hamburger menu, or click any Doom sigil point inside the phone.</p>
+
+  <div class="stage">
+    <div class="phone-scale-wrap" id="scale-wrap">
+      <div class="phone-bezel">
+        <div class="phone-screen" id="phone-screen">
+          <div class="status-bar">
+            <span>9:41</span>
+            <div class="dynamic-island">
+              <span class="camera-dot"></span>
+            </div>
+            <span class="status-icons">▲ 5G ▮</span>
+          </div>
+          <iframe id="site-frame" src="/" title="Technova Mobile Preview"></iframe>
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const screen = document.getElementById('phone-screen');
+    const frame = document.getElementById('site-frame');
+    const scaleWrap = document.getElementById('scale-wrap');
+    const dimsLabel = document.getElementById('dims-label');
+    const buttons = document.querySelectorAll('#device-buttons .btn');
+
+    let curW = 390;
+    let curH = 844;
+
+    function fitPhone() {
+      const availH = window.innerHeight - 165;
+      const availW = window.innerWidth - 40;
+      const totalW = curW + 28;
+      const totalH = curH + 28;
+      const scale = Math.min(1, availH / totalH, availW / totalW);
+      scaleWrap.style.transform = `scale(${scale.toFixed(3)})`;
+      scaleWrap.style.height = `${Math.ceil(totalH * scale)}px`;
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        curW = Number(btn.dataset.w);
+        curH = Number(btn.dataset.h);
+        screen.style.width = `${curW}px`;
+        screen.style.height = `${curH}px`;
+        dimsLabel.textContent = `${curW} × ${curH}`;
+        fitPhone();
+      });
+    });
+
+    document.getElementById('reload-btn').addEventListener('click', () => {
+      frame.src = frame.src;
+    });
+
+    document.getElementById('jump-events').addEventListener('click', () => {
+      try {
+        const el = frame.contentDocument?.getElementById('events');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      } catch {
+        frame.src = '/#events';
+      }
+    });
+
+    window.addEventListener('resize', fitPhone);
+    fitPhone();
+  </script>
+</body>
+
+</html>

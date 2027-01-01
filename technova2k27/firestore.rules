@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to get admin data
+    function getAdminData() {
+      return get(/databases/$(database)/documents/admins/$(request.auth.uid)).data;
+    }
+
+    // Check if user is a Super Admin
+    function isSuperAdmin() {
+      return request.auth != null && getAdminData().role == 'super_admin';
+    }
+
+    // Check if user is an Event Admin for a specific event
+    function isEventAdmin(event) {
+      return request.auth != null && 
+             getAdminData().role == 'event_admin' && 
+             getAdminData().eventId == event;
+    }
+
+    match /registrations/{docId} {
+      // Allow only Super Admins to create a registration
+      allow create: if isSuperAdmin();
+      
+      // Allow Admins to read, update, and delete based on their role and event
+      allow read, update, delete: if isSuperAdmin() || isEventAdmin(resource.data.category);
+      
+      // Public update for payment flow (transactionId submission)
+      allow update: if request.auth == null 
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['transactionId', 'paymentStatus'])
+                    && request.resource.data.transactionId != null;
+    }
+
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isSuperAdmin();
+    }
+
+    // Admins need to read their own profile doc to know their role/event
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false; // Managed via Firebase Console
+    }
+  }
+}

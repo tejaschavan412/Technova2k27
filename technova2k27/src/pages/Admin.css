@@ -1,0 +1,515 @@
+.admin-container {
+    padding: 2rem;
+    min-height: 85vh;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.admin-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+}
+
+.admin-table-container {
+    background-color: rgba(8, 20, 14, 0.94);
+    border-radius: 8px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    overflow: hidden;
+    border: 1.5px solid var(--color-border);
+}
+
+.admin-table-wrapper {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    font-family: var(--font-body);
+    color: var(--color-text-main);
+}
+
+.admin-table thead {
+    background-color: rgba(6, 59, 34, 0.55);
+    border-bottom: 1.5px solid var(--color-border);
+}
+
+.admin-table th {
+    padding: 1rem;
+    text-align: left;
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    color: var(--color-accent);
+}
+
+.admin-table tr {
+    border-bottom: 1px solid rgba(212, 201, 168, 0.14);
+}
+
+.admin-table td {
+    padding: 1rem;
+}
+
+/* Status Badges */
+.admin-status-badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 0;
+    font-size: 0.75rem;
+    font-weight: bold;
+    white-space: nowrap;
+    text-transform: uppercase;
+    border: 2px solid transparent;
+}
+
+.admin-status-confirmed {
+    background-color: #dcfce7;
+    color: #166534;
+    border-color: #166534;
+}
+
+.admin-status-pending {
+    background-color: #fed7aa;
+    color: #9a3412;
+    border-color: #9a3412;
+}
+
+.admin-status-default {
+    background-color: #fef9c3;
+    color: #854d0e;
+    border-color: #854d0e;
+}
+
+/* Action Buttons */
+.admin-action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-approve,
+.btn-reject,
+.btn-edit,
+.btn-delete {
+    padding: 0.4rem 0.8rem;
+    color: white;
+    border: 2px solid black;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-family: var(--font-heading);
+    box-shadow: 2px 2px 0px black;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.btn-approve {
+    background-color: #22c55e;
+}
+
+.btn-reject {
+    background-color: #ef4444;
+}
+
+.btn-edit {
+    background-color: #3b82f6;
+}
+
+.btn-delete {
+    background-color: #ef4444;
+}
+
+.btn-approve:active,
+.btn-reject:active,
+.btn-edit:active,
+.btn-delete:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+}
+
+/* Modal Styles */
+.admin-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.admin-modal-content {
+    background: linear-gradient(160deg, #0d1e15 0%, #06100b 100%);
+    color: var(--color-text-main);
+    padding: 2rem;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    border: 1.5px solid var(--color-border-strong);
+    box-shadow: var(--shadow-retro-lg);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.admin-modal-title {
+    font-family: var(--font-heading);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    color: var(--color-primary);
+}
+
+.admin-modal-form-group {
+    margin-bottom: 1rem;
+}
+
+.admin-modal-form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.admin-modal-form-group input,
+.admin-modal-form-group select {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--color-border);
+    background-color: rgba(3, 10, 7, 0.9);
+    color: var(--color-text-main);
+    border-radius: 4px;
+    font-family: var(--font-body);
+}
+
+.admin-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.btn-cancel {
+    padding: 0.45rem 0.9rem;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--color-text-main);
+    border: 1px solid var(--color-border);
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-family: var(--font-heading);
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.btn-cancel:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+}
+
+/* --- RETRO LOGIN STYLES --- */
+
+/* CRT/Scanline Effects */
+.scanline-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.scanline-container::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(to bottom,
+            rgba(18, 16, 16, 0) 50%,
+            rgba(0, 0, 0, 0.05) 50%);
+    background-size: 100% 4px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* Retro Window (Login Box) */
+.retro-window {
+    background: rgba(7, 16, 11, 0.95);
+    border: 1.5px solid var(--color-border-strong);
+    box-shadow: var(--shadow-retro-lg);
+    width: 100%;
+    max-width: 480px;
+    padding: 4px;
+    position: relative;
+    border-radius: 6px;
+}
+
+.retro-window-header {
+    background: linear-gradient(90deg, #063b22, #0d5c37, #063b22);
+    color: var(--color-metal-bright);
+    padding: 0.6rem 1rem;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px solid var(--color-border);
+}
+
+.retro-window-controls {
+    display: flex;
+    gap: 6px;
+}
+
+.retro-control-box {
+    width: 18px;
+    height: 18px;
+    background-color: #0b1c14;
+    border: 1px solid var(--color-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-metal-bright);
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.retro-control-box:hover {
+    background-color: var(--color-primary);
+    color: #03110a;
+}
+
+.retro-window-content {
+    background-color: #08130d;
+    color: var(--color-text-main);
+    padding: 2rem;
+    border: 1px solid rgba(184, 178, 160, 0.25);
+    margin-top: 4px;
+}
+
+/* Retro Form Elements */
+.retro-label {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    margin-bottom: 0.8rem;
+    color: var(--color-accent);
+}
+
+.retro-input {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    background: rgba(3, 10, 7, 0.92);
+    border: 1.5px solid var(--color-border);
+    color: var(--color-text-main);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    outline: none;
+    border-radius: 4px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.retro-input:focus {
+    border-color: var(--color-primary-bright);
+    background-color: rgba(4, 14, 9, 0.98);
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
+}
+
+/* Retro Button - Doomsday Style */
+.retro-btn {
+    width: auto;
+    min-width: 150px;
+    padding: 0.75rem 2rem;
+    background: linear-gradient(135deg, #0d7a4a 0%, #064427 100%);
+    color: var(--color-metal-bright);
+    border: 1.5px solid var(--color-accent);
+    box-shadow: var(--shadow-retro-sm);
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0 auto;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    letter-spacing: 0.1em;
+    border-radius: 4px;
+}
+
+.retro-btn:hover {
+    transform: translateY(-2px);
+    border-color: #6ee7b7;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.45);
+}
+
+.retro-btn:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+.retro-status-bar {
+    margin-top: 2rem;
+    border-top: 1px solid rgba(212, 201, 168, 0.25);
+    padding: 6px 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    background: rgba(6, 59, 34, 0.35);
+}
+
+.retro-error-box {
+    background-color: rgba(127, 29, 29, 0.35);
+    border: 1px solid #ef4444;
+    color: #fca5a5;
+    padding: 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 4px;
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+    .admin-container {
+        padding: 1rem;
+    }
+
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .admin-header button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Card View for Table on Mobile */
+    .admin-table thead {
+        display: none;
+    }
+
+    .admin-table,
+    .admin-table tbody,
+    .admin-table tr,
+    .admin-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .admin-table tr {
+        margin-bottom: 1rem;
+        background-color: rgba(8, 20, 14, 0.94);
+        border: 1.5px solid var(--color-border);
+        border-radius: 6px;
+        box-shadow: var(--shadow-retro-sm);
+    }
+
+    .admin-table td {
+        text-align: right;
+        padding: 0.75rem 1rem;
+        position: relative;
+        padding-left: 50%;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        min-height: 2.5rem;
+        border-bottom: 1px dashed #ccc;
+    }
+
+    .admin-table td:last-child {
+        border-bottom: none;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    .admin-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 1rem;
+        width: 45%;
+        text-align: left;
+        font-weight: 600;
+        font-family: var(--font-heading);
+        font-size: 0.7rem;
+        color: var(--color-text-main);
+    }
+
+    .admin-action-buttons {
+        justify-content: flex-end;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        margin-top: 0.25rem;
+    }
+
+    .btn-approve,
+    .btn-reject,
+    .btn-edit,
+    .btn-delete {
+        flex: 1;
+        min-width: 60px;
+        text-align: center;
+        font-size: 0.65rem;
+        padding: 0.3rem;
+    }
+
+    .mobile-cell-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        width: 100%;
+        gap: 0.125rem;
+        word-break: break-word;
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+
+    .mobile-cell-content .text-muted {
+        font-size: 0.75rem;
+        color: #64748b;
+    }
+
+    /* Modal Adjustments for Mobile */
+    .admin-modal-content {
+        padding: 1.5rem;
+        width: 95%;
+        max-height: 95vh;
+    }
+
+    .admin-modal-title {
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+    }
+
+    .admin-modal-form-group label {
+        font-size: 0.8rem;
+    }
+
+    .admin-modal-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 1.5rem;
+    }
+
+    .admin-modal-actions button {
+        width: 100%;
+    }
+}
